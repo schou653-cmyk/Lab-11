@@ -1,6 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-
+'''
 def task1_load_dataset():
 
     df = pd.read_csv('Online_Retail.csv', encoding = 'latin1')
@@ -43,13 +43,36 @@ country_sales = task2_sales_bycountry(df)
 
 def task2_monthly_sales(df):
 
+    df["InvoiceDate"] = pd.to_datetime(df["InvoiceDate"])
+    df["Month"] = df["InvoiceDate"].dt.to_period("M")
+
+    filtered = df[df["Country"].isin(["Netherlands", "EIRE", "Germany"])]
+    monthly_sales = filtered.groupby(["Month", "Country"])["Sales"].sum()
+    monthly_sales = monthly_sales.unstack()
+
+    plt.figure(figsize= (12,6))
+
+    plt.plot(monthly_sales.index.astype(str), monthly_sales["Germany"], label= "Germany")
+    plt.plot(monthly_sales.index.astype(str), monthly_sales["EIRE"], label="EIRE")
+    plt.plot(monthly_sales.index.astype(str), monthly_sales["Netherlands"], label= "Netherlands")
 
 
+    plt.title("Monthly sales by country")
+    plt.xlabel("Month", fontsize = 12)
+    plt.ylabel("Sales", fontsize = 12)
+    plt.xticks(rotation= 90)
+    plt.legend()
+    plt.tight_layout()
+    plt.show()
+
+    return monthly_sales
 
 
-    pass
+df = task1_load_dataset()
+country_sales = task2_sales_bycountry(df)
+monthly_sales = task2_monthly_sales(df)
 
-
+'''
 def task2_Indivudual_sales():
 
 
