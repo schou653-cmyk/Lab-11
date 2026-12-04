@@ -17,7 +17,7 @@ def task1_load_dataset():
 df = task1_load_dataset()
 
 
-def task2_sales_visualizations1(df):
+def task2_sales_bycountry(df):
 
     #2.1
 
@@ -36,12 +36,12 @@ def task2_sales_visualizations1(df):
 
     return country_sales
 
-task2_sales_visualizations1(df)
+task2_sales_bycountry(df)
 
-country_sales = task2_sales_visualizations1(df)
+country_sales = task2_sales_bycountry(df)
 
 
-def task2_sales_visualizations2():
+def task2_monthly_sales(df):
 
 
 
@@ -50,7 +50,7 @@ def task2_sales_visualizations2():
     pass
 
 
-def task2_sales_visualizations3():
+def task2_Indivudual_sales():
 
 
 
