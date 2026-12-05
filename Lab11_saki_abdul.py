@@ -1,6 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-'''
+
 def task1_load_dataset():
 
     df = pd.read_csv('Online_Retail.csv', encoding = 'latin1')
@@ -72,14 +72,28 @@ df = task1_load_dataset()
 country_sales = task2_sales_bycountry(df)
 monthly_sales = task2_monthly_sales(df)
 
+
+def task2_sales_distribution(df):
+
+
+    plt.figure(figsize=(12,6))
+    plt.hist(df["Sales"], bins = 50, range=(-100, 100))
+
+    plt.title("Distribution of Individual Sales")
+    plt.xlabel("Sales")
+    plt.ylabel("Frequency")
+    plt.tight_layout()
+    plt.show()
+
+
+    return df["Sales"]
+
+
 '''
-def task2_Indivudual_sales():
-
-
-
-
-
-    pass
-
+df = task1_load_dataset()
+country_sales = task2_sales_bycountry(df)
+monthly_sales = task2_monthly_sales(df)
+individual_sales = task2_sales_distribution(df)
+'''
 
 
