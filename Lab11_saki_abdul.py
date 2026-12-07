@@ -14,7 +14,6 @@ def task1_load_dataset():
 
     return df
 
-df = task1_load_dataset()
 
 
 def task2_sales_bycountry(df):
@@ -36,9 +35,7 @@ def task2_sales_bycountry(df):
 
     return country_sales
 
-task2_sales_bycountry(df)
 
-country_sales = task2_sales_bycountry(df)
 
 
 def task2_monthly_sales(df):
@@ -68,9 +65,6 @@ def task2_monthly_sales(df):
     return monthly_sales
 
 
-df = task1_load_dataset()
-country_sales = task2_sales_bycountry(df)
-monthly_sales = task2_monthly_sales(df)
 
 
 def task2_sales_distribution(df):
@@ -88,12 +82,11 @@ def task2_sales_distribution(df):
 
     return df["Sales"]
 
-
 '''
+
 df = task1_load_dataset()
 country_sales = task2_sales_bycountry(df)
 monthly_sales = task2_monthly_sales(df)
 individual_sales = task2_sales_distribution(df)
+
 '''
-
-
