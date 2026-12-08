@@ -82,11 +82,10 @@ def task2_sales_distribution(df):
 
     return df["Sales"]
 
-'''
+
 
 df = task1_load_dataset()
 country_sales = task2_sales_bycountry(df)
 monthly_sales = task2_monthly_sales(df)
 individual_sales = task2_sales_distribution(df)
 
-'''
