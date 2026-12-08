@@ -30,6 +30,7 @@ def task2_sales_bycountry(df):
     plt.title("Total sales by country")
     plt.xlabel("Country")
     plt.ylabel("Total sales")
+    plt.yscale("log")
     plt.tight_layout()
     plt.show()
 
